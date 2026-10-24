@@ -3541,6 +3541,10 @@ class InputLogic(
         // the selection and the cursor are changed only when the result is inserted: some apps (e.g.
         // Nine Mail) hide the keyboard when the selection changes, which would cancel the request
 
+        // a prompt with the clipboard but without {text} is complete: the text in the field only decides
+        // where the result goes, sending it too would make the model answer the wrong text
+        if (usesClipboard && !prompt.contains("{text}")) textToProcess = ""
+
         val targetEditorInfo = getCurrentInputEditorInfo()
         val targetPackage = targetEditorInfo?.packageName
         val targetFieldId = targetEditorInfo?.fieldId
