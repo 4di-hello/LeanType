@@ -1111,7 +1111,8 @@ class LatinIME : InputMethodService(),
         keyboardSwitcher.hideOcrPanels()
         clipboardHistoryManager.onWindowHidden()
         dismissPhysicalKeyChoices()
-        ProofreadHelper.cancelCurrentJob()
+        // an AI request keeps running: its result is inserted when the keyboard is back in the same field,
+        // some editors (e.g. Nine Mail) hide the keyboard when the cursor is moved for the result
         val fkm = floatingKeyboardManager
         if (fkm != null) {
             if (!settings.current.mRememberFloatingKeyboard && !fkm.wasJustToggledOn()) {
@@ -1144,7 +1145,6 @@ class LatinIME : InputMethodService(),
         if (keyboardSwitcher.isOcrShowing) {
             keyboardSwitcher.hideOcrPanels()
         }
-        ProofreadHelper.cancelCurrentJob()
         voiceInputManager?.cancelVoice()
         updateVoiceKeepScreenOn(VoiceInputManager.VoiceState.IDLE)
         releaseVoicePluginOnIdle(preserveExistingSchedule = true)
