@@ -864,6 +864,8 @@ class LatinIME : InputMethodService(),
         mShownKeyChoices = null // the strip is set up again below
         refreshDeviceLocked(this)
         ProofreadHelper.preloadModel(this)
+        // LeanType+: learn a text the user gave in the settings, once the dictionaries are ready
+        helium314.keyboard.latin.personalization.TextLearner.processPendingLater(this)
 
         clipboardHistoryManager.onStartInputView()
         AudioAndHapticFeedbackManager.getInstance().onStartInputView()
