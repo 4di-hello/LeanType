@@ -160,6 +160,7 @@ Funde mit der Leistungsanzeige:
    X und sofort neue Anfrage: startet ohne Wartezeit. Review-Fixes: Ausnahmen beenden nie die Tastatur, beim
    Chat-Format nur dessen Stoppwörter, Leistungszahlen direkt vom Plugin (`lastStats()`) statt aus dem
    Systemprotokoll
+10. **Eingereicht (28.11.):** Plugin als LeanBitLab/LeanType-Offline-AI-Plugin#3, Tastatur als LeanBitLab/LeanType#994
 8. Panne am Rand: Die Kern-Anzeige fehlte in der Version von 10:34, weil ein Update auf einem veralteten Stand
    von `daily` gebaut wurde (vorher nicht abgerufen). Lehre: vor jedem Branch `git fetch`
 
