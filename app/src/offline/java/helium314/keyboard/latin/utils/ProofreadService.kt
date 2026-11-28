@@ -405,9 +405,8 @@ class ProofreadService(private val context: Context) {
             // Ensure enough tokens are allocated to complete the output without premature mid-sentence truncation
             val estimatedTokensNeeded = (text.length / 2.5).toInt() + 128
             val thinking = sharedPrefs.getBoolean(Settings.PREF_OFFLINE_THINKING, Defaults.PREF_OFFLINE_THINKING)
-            // thinking takes tokens before the answer starts; never more than the context holds
-            val effectiveMaxTokens = (maxOf(configuredMaxTokens, estimatedTokensNeeded, 512).coerceAtMost(2048) + if (thinking) THINKING_TOKENS else 0)
-                .coerceAtMost(ModelHolder.contextTokens / 2)
+            // thinking takes tokens before the answer starts
+            val effectiveMaxTokens = maxOf(configuredMaxTokens, estimatedTokensNeeded, 512).coerceAtMost(2048) + if (thinking) THINKING_TOKENS else 0
 
             val temp = sharedPrefs.getFloat(Settings.PREF_OFFLINE_TEMP, Defaults.PREF_OFFLINE_TEMP)
             val topP = sharedPrefs.getFloat(Settings.PREF_OFFLINE_TOP_P, Defaults.PREF_OFFLINE_TOP_P)
@@ -471,6 +470,8 @@ class ProofreadService(private val context: Context) {
             
             // Use provider to generate completion
             val inferenceStart = System.currentTimeMillis()
+            // the plugin's numbers of this generation, taken before another request can start one
+            var pluginStats: String? = null
             progress?.phase = AiProgress.Phase.WAITING
             val output = synchronized(ModelHolder.generateLock) {
                 // cancelled while waiting for the previous generation: don't start one, it can't be stopped
@@ -487,13 +488,15 @@ class ProofreadService(private val context: Context) {
                         "top_p" to topP.toDouble(),
                         "top_k" to topK,
                         "min_p" to minP.toDouble(),
-                        "max_tokens" to effectiveMaxTokens,
+                        // prompt and answer have to fit into the context (roughly 3 characters per token)
+                        "max_tokens" to effectiveMaxTokens.coerceAtMost((ModelHolder.contextTokens - fullPrompt.length / 3).coerceAtLeast(256)),
                         "chat_user" to chatUser,
                         // "Show thinking" only shows what a model thinks, it doesn't make it think
                         "enable_thinking" to thinking,
                         // the LeanType+ plugin removes the thoughts from the answer, unless they are to be shown
                         "show_thinking" to showThinkingVal
                     ) + (chatSystem?.let { mapOf("chat_system" to it) } ?: emptyMap()))
+                        .also { pluginStats = OfflineAiLoader.lastStats() }
                 } finally {
                     OfflineAiLoader.isBusy = false
                 }
@@ -530,7 +533,7 @@ class ProofreadService(private val context: Context) {
             if (finalOutput.isNotBlank()) {
                 // not for a cancelled request that a plugin finished in the background
                 if (isActive && sharedPrefs.getBoolean(Settings.PREF_OFFLINE_SHOW_STATS, Defaults.PREF_OFFLINE_SHOW_STATS))
-                    showStats(loadMillis, System.currentTimeMillis() - loadStart, inferenceStart)
+                    showStats(loadMillis, System.currentTimeMillis() - loadStart, pluginStats)
                 Result.success(finalOutput)
             } else {
                 // say why: the model generated nothing, or our cleanup removed what it generated
@@ -872,22 +875,12 @@ class ProofreadService(private val context: Context) {
     class TranslateException(message: String) : Exception(message)
 
     /**
-     * Speed of the last answer, shown above the keyboard: what the plugin measured (it logs only
+     * Speed of the last answer, shown above the keyboard: what the plugin measured ([pluginStats], only
      * numbers) and the total time since the request reached this service, with loading and waiting
-     * for another generation. [since] is the start of the generation.
+     * for another generation.
      */
-    private fun showStats(loadMillis: Long, totalMillis: Long, since: Long) {
-        val stats = try {
-            val pid = android.os.Process.myPid().toString()
-            val sinceTime = java.text.SimpleDateFormat("MM-dd HH:mm:ss.SSS", java.util.Locale.US).format(java.util.Date(since - 1000))
-            val process = ProcessBuilder("logcat", "-d", "-t", sinceTime, "--pid", pid).redirectErrorStream(true).start()
-            val lines = process.inputStream.bufferedReader().readLines()
-            process.waitFor()
-            lines.asReversed().firstNotNullOfOrNull { STATS_REGEX.find(it) }
-        } catch (e: Exception) {
-            Log.w(TAG, "Could not read the log", e)
-            null
-        }
+    private fun showStats(loadMillis: Long, totalMillis: Long, pluginStats: String?) {
+        val stats = pluginStats?.let { STATS_REGEX.find(it) }
         fun seconds(millis: Double) = String.format(java.util.Locale.getDefault(), "%.1f", millis / 1000)
         val lines = mutableListOf<String>()
         if (loadMillis > 0) {
@@ -918,7 +911,7 @@ class ProofreadService(private val context: Context) {
         private const val TAG = "LlamaProofreadService"
         /** more tokens for the answer when the model thinks first */
         private const val THINKING_TOKENS = 1024
-        /** the line the LeanType+ plugin logs after each answer, only numbers */
+        /** the numbers the LeanType+ plugin gives after each answer (lastStats, plugin 1.2.4) */
         private val STATS_REGEX = Regex("prompt \\d+ tokens (\\d+) ms .*generated (\\d+) tokens (\\d+) ms(?:.*cores ([0-9,?]+) of ([0-9,]+))?")
         private const val KEY_MODEL_PATH = "offline_model_path"
         private const val KEY_DECODER_PATH = "offline_decoder_path"
