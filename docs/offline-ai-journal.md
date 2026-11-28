@@ -208,11 +208,15 @@ Umbau 1.0.5-plus / 1.0.6-plus:
 | Turbo | Original 1.0.1 | – | 32,2 s | gut |
 | Turbo | 1.0.5-plus | 5,8 s | 16,7 s | kurzer Satz **doppelt**, „regeln“ |
 | **FUTO Multilingual-244** (Small, ACFT) | 1.0.6-plus | **3,1 s** | **6,3 s** | gut, „Wase“ |
+| **FUTO Multilingual-244** | **1.0.7-plus** (Prozessorvarianten) | **1,3 s** | **5,5 s** | gut, „Wase“ |
 
 - Normale Whisper-Modelle sind auf 30 s trainiert; mit kleinerem Fenster wiederholte Turbo einen Satz.
   FUTOs ACFT-Modelle sind genau für das kleine Fenster nachtrainiert: keine Wiederholung, gut doppelt so schnell
   wie Small vorher
 - Wunsch daraus: Die Tastatur zeigt jetzt, welches Modell aktiv ist (Name der importierten Datei)
+- 1.0.7-plus: Der Rechenteil wird in Varianten von ARMv8.0 bis ARMv9.2 (i8mm, SME, KleidiAI) mitgeliefert und
+  passend zum Prozessor geladen, wie im KI-Plugin; vorher nur ARMv8.2. Kurzer Satz: Text **1,5 s** nach dem
+  letzten Wort (Original-Plugin mit Small: 7,7 s), langer Satz 5,5 s (vorher 8,9 s)
 
 ## Spracheingabe (bisher)
 
