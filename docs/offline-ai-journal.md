@@ -155,6 +155,11 @@ Funde mit der Leistungsanzeige:
    sondern vom eigenen, dauerhaften Thread-Pool: Ohne ihn erzeugt llama.cpp (ggml) für jede Rechnung einen
    Wegwerf-Pool, also neue Threads für jedes Token. Flash Attention brachte nichts (eher langsamer) und
    bleibt aus
+9. **Stand der PRs an LeanBitLab (Plugin 1.2.4 = PR-Code mit den Review-Fixes, 28.11.), E2B QAT:** 139 Tokens
+   in 7,9 s (**17,5 Tokens/s**), Text gelesen in 1,2 s, **gesamt 9,2 s** seit der Taste, 11/11. Abbrechen mit dem
+   X und sofort neue Anfrage: startet ohne Wartezeit. Review-Fixes: Ausnahmen beenden nie die Tastatur, beim
+   Chat-Format nur dessen Stoppwörter, Leistungszahlen direkt vom Plugin (`lastStats()`) statt aus dem
+   Systemprotokoll
 8. Panne am Rand: Die Kern-Anzeige fehlte in der Version von 10:34, weil ein Update auf einem veralteten Stand
    von `daily` gebaut wurde (vorher nicht abgerufen). Lehre: vor jedem Branch `git fetch`
 
