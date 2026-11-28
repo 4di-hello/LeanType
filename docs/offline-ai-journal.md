@@ -217,6 +217,19 @@ Umbau 1.0.5-plus / 1.0.6-plus:
 - 1.0.7-plus: Der Rechenteil wird in Varianten von ARMv8.0 bis ARMv9.2 (i8mm, SME, KleidiAI) mitgeliefert und
   passend zum Prozessor geladen, wie im KI-Plugin; vorher nur ARMv8.2. Kurzer Satz: Text **1,5 s** nach dem
   letzten Wort (Original-Plugin mit Small: 7,7 s), langer Satz 5,5 s (vorher 8,9 s)
+- Threads (28.11., FUTO-244, 1.0.7-plus, je ein Durchgang): Das Plugin legt seine Threads auf die schnellsten
+  Kerne; bei 8 Threads sind das auf einem Telefon mit 8 Kernen auch die langsamen.
+
+  | Threads | Erkennung kurz | Erkennung lang |
+  |---|---|---|
+  | 8 | 3,9 s (erster Durchgang nach dem Import) | 5,8 s |
+  | 6 | 2,8 s | 3,7 s |
+  | **4** | **1,3 s** | **3,6 s** |
+
+  Mit den dauerhaften Threads warten bei jedem Rechenschritt alle auf den langsamsten Kern; 4 Threads auf den
+  schnellen Kernen sind hier am schnellsten. Früher (neue Threads für jeden Schritt) war 8 schneller als 6.
+  Die Erkennungsfehler („Weise“, „Wareste“, „verspät umhat“) hängen nicht an den Threads, sondern am
+  jeweiligen Sprechen und an der Schwäche des Small-Modells.
 
 ## Spracheingabe (bisher)
 
