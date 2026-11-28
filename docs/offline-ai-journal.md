@@ -190,6 +190,29 @@ Funde mit der Leistungsanzeige:
 - Ein Satz von 3,6 s braucht 7,4 s Erkennung, drei Sätze kaum mehr: ein fester Sockel. Passt zum Plugin, das
   immer ein volles 30-Sekunden-Fenster rechnet, egal wie kurz die Aufnahme ist
 - „Schon beim Sprechen erkennen“ half hier nicht: Ohne Pause ab 0,7 s bleibt es ein einziges Stück
+- Welches Modell aktiv war, zeigte die App nicht: importierte Modelle heißen im Plugin alle gleich. Erst ein
+  neuer Import von Turbo klärte es (Erkennung 32,2 s statt 8,4 s): vorher lief Small
+
+## Spracheingabe: eigenes Plugin (28.11., Fork LeanType-Voice-Plugin)
+
+Umbau 1.0.5-plus / 1.0.6-plus:
+- Rechenfenster passend zur Aufnahme (`audio_ctx`): Whisper rechnete immer 30 s Audio, auch für 3 s Sprache
+- dauerhafter Thread-Pool auf den schnellsten Kernen (Patch für whisper.cpp, wie im KI-Plugin)
+- whisper.cpp 1.7.4 → 1.9.6
+- kein erkannter Text und kein Prompt mehr im Log
+- 1.0.6: Wiederholt sich der Text, wird einmal mit vollem Fenster nachgerechnet
+
+| Modell | Plugin | kurz (≈3 s) | lang (≈12 s) | Text |
+|---|---|---|---|---|
+| Small | Original 1.0.1 | 7,4 s | 8,4 s | „Wase“ |
+| Turbo | Original 1.0.1 | – | 32,2 s | gut |
+| Turbo | 1.0.5-plus | 5,8 s | 16,7 s | kurzer Satz **doppelt**, „regeln“ |
+| **FUTO Multilingual-244** (Small, ACFT) | 1.0.6-plus | **3,1 s** | **6,3 s** | gut, „Wase“ |
+
+- Normale Whisper-Modelle sind auf 30 s trainiert; mit kleinerem Fenster wiederholte Turbo einen Satz.
+  FUTOs ACFT-Modelle sind genau für das kleine Fenster nachtrainiert: keine Wiederholung, gut doppelt so schnell
+  wie Small vorher
+- Wunsch daraus: Die Tastatur zeigt jetzt, welches Modell aktiv ist (Name der importierten Datei)
 
 ## Spracheingabe (bisher)
 
