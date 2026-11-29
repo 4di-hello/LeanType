@@ -706,6 +706,8 @@
     <string name="close_translate_language_selector">Sprachauswahl schließen</string>
     <string name="offline_model_title">Offline-Modell</string>
     <string name="offline_model_summary">Lokales LLM verwalten</string>
+    <string name="offline_recommended_model_title">Empfohlenes Modell: Gemma 4 E2B QAT</string>
+    <string name="offline_recommended_model_summary">In unseren Tests (Deutsch, ein Handy) alle 11 Fehler in 9 s korrigiert. Tippen lädt die Datei herunter (3,4 GB), danach oben auswählen</string>
     <string name="offline_max_tokens_title">Maximale Tokens für Offline-AI</string>
     <string name="offline_max_tokens_custom_option">Benutzerdefiniert…</string>
     <string name="offline_max_tokens_custom_desc">Benutzerdefiniert (%1$d Tokens)</string>
@@ -1809,6 +1811,7 @@ Ermöglicht lokale GGUF / llama.cpp-Inferenz für Korrekturlesen und Umschreiben
     <string name="text_expander_prefix_autocomplete_summary">Schlagen Sie Teilübereinstimmungen für Text- und Bildverknüpfungen ohne Präfix vor, nachdem Sie mehr als zwei Zeichen eingegeben haben (Verknüpfungen mit Präfix werden auch automatisch vervollständigt).</string>
     <string name="unfolded_side_padding_scale">Aufgeklappte Seitenpolsterung</string>
     <string name="voice_futo_models_title">FUTO-Sprachmodelle (ACFT)</string>
+    <string name="voice_futo_models_recommended">Empfohlen: in unseren Tests am schnellsten und genauesten (Deutsch, ein Handy), z. B. Multilingual-244: Text 1,5 s nach dem letzten Wort</string>
     <string name="button_browse">Durchsuchen</string>
     <string name="voice_show_stats_title">Leistungsanzeige</string>
     <string name="voice_show_stats_summary">Nach jedem Diktat: Aufnahmezeit, Warten auf Stille nach dem letzten Wort, Erkennungszeit</string>

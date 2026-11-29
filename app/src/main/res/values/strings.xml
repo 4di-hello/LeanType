@@ -1732,6 +1732,8 @@ New dictionary:
     <string name="portrait">Portrait</string>
     <string name="offline_model_title">Offline Model</string>
     <string name="offline_model_summary">Manage local LLM</string>
+    <string name="offline_recommended_model_title">Recommended model: Gemma 4 E2B QAT</string>
+    <string name="offline_recommended_model_summary">In our tests (German, one phone) all 11 mistakes corrected in 9 s. Tap to download the file (3.4 GB), then select it above</string>
     <string name="offline_max_tokens_title">Offline AI Max Tokens</string>
     <string name="offline_max_tokens_custom_option">Custom…</string>
     <string name="offline_max_tokens_custom_desc">Custom (%1$d tokens)</string>
@@ -2496,6 +2498,7 @@ New dictionary:
     <string name="voice_model_import_failed_format">Model import failed: %s</string>
     <string name="voice_model_multilingual">Multilingual</string>
     <string name="voice_futo_models_title">FUTO Voice Models (ACFT)</string>
+    <string name="voice_futo_models_recommended">Recommended: fastest and most accurate in our tests (German, one phone), e.g. Multilingual-244: text 1.5 s after the last word</string>
     <string name="button_browse">Browse</string>
 
     <!-- GIF Plugin & Picker -->
