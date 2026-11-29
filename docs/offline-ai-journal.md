@@ -249,6 +249,8 @@ Umbau 1.0.5-plus / 1.0.6-plus:
   Ursache steckte hinter der Anzeige „Kerne … von 4,5,6,7“ im KI-Plugin; Android gab nicht weniger Kerne frei.
   Gegenprobe mit 1.0.11-plus, aufsteigend 4 → 6 → 8 Threads: Erkennung 2,6 s (erstes Diktat nach der Installation,
   mit Laden des Modells), 1,2 s, 1,3 s.
+  Langer Text (FUTO-244, 1.0.11-plus): 4 Threads **2,7 s**, 6 Threads 4,5 s, 8 Threads 8,2 s Erkennung. Je länger der
+  Text, desto mehr zählt das Schreiben der Wörter, und desto deutlicher gewinnen die 4 schnellen Kerne.
 
 ## Spracheingabe (bisher)
 
