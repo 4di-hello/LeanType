@@ -85,19 +85,33 @@ jobs:
           name: unsigned
           path: ${{ runner.temp }}/out
 
+      - name: Check and prepare the APK (no secret in this step)
+        env:
+          EXPECTED_PACKAGE: com.leanbitlab.leantype.voice.offline
+        run: |
+          tools="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
+          out="$RUNNER_TEMP/out"
+          # the APK comes from the build job, which runs the plugin's code: sign only the expected plugin,
+          # never something that would install as LeanType+ itself or share its user id
+          pkg=$("$tools/aapt2" dump packagename "$out/built.apk")
+          if [ "$pkg" != "$EXPECTED_PACKAGE" ]; then echo "::error::unexpected package '$pkg'"; exit 1; fi
+          if "$tools/aapt2" dump xmltree --file AndroidManifest.xml "$out/built.apk" | grep -q "sharedUserId"; then
+            echo "::error::the APK asks for a shared user id"; exit 1
+          fi
+          # remove the signature of the build (debug key), then align native libraries to 16 KB pages
+          zip -q -d "$out/built.apk" 'META-INF/*.SF' 'META-INF/*.RSA' 'META-INF/*.EC' 'META-INF/*.DSA' 'META-INF/MANIFEST.MF' || true
+          "$tools/zipalign" -f -P 16 4 "$out/built.apk" "$out/aligned.apk"
+
       - name: Sign with the key of LeanType+ (secret DEBUG_KEYSTORE_B64)
         env:
           DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
         run: |
           if [ -z "$DEBUG_KEYSTORE_B64" ]; then echo "::error::secret DEBUG_KEYSTORE_B64 is missing"; exit 1; fi
+          tools="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
+          out="$RUNNER_TEMP/out"
           ks="$RUNNER_TEMP/personal.keystore"
           echo "$DEBUG_KEYSTORE_B64" | tr -d ' \n\r' | base64 -d > "$ks"
           want=$(keytool -list -v -keystore "$ks" -storepass android | grep -m1 "SHA256:" | awk '{print $2}' | tr -d ':' | tr 'A-F' 'a-f')
-          tools="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
-          out="$RUNNER_TEMP/out"
-          # remove the signature of the build (debug key), then align native libraries to 16 KB pages
-          zip -q -d "$out/built.apk" 'META-INF/*.SF' 'META-INF/*.RSA' 'META-INF/*.EC' 'META-INF/*.DSA' 'META-INF/MANIFEST.MF' || true
-          "$tools/zipalign" -f -P 16 4 "$out/built.apk" "$out/aligned.apk"
           "$tools/apksigner" sign --ks "$ks" --ks-pass pass:android --ks-key-alias androiddebugkey --key-pass pass:android \
             --out "$out/LeanTypePlus-Voice-Plugin.apk" "$out/aligned.apk"
           rm -f "$ks"
