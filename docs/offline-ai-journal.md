@@ -10,8 +10,9 @@ Fehlschlägen. Keine persönlichen Daten.
    Rechnung, also für jedes einzelne Token, neue Threads und beendet sie wieder. Mit einem Pool, der so lange
    lebt wie das geladene Modell und nur die 4 schnellsten Kerne nutzt: **15,8 statt 8,7 Tokens/s, 10,0 statt
    19,4 s** für den Testtext, schneller als PocketPal und Offline LLM. Zuerst hielten wir die Kernwahl für die
-   Ursache; die Kernanzeige zeigte dann, dass Android der Tastatur ohnehin nur die 4 großen Kerne (4–7)
-   erlaubt. Gewonnen hat also der Pool. Dazu passt: Mehr Threads als schnelle Kerne bremsen (4 Threads gut
+   Ursache; gewonnen hat aber der Pool. (Die Kernanzeige „… von 4,5,6,7“ ließ eine Weile glauben, Android
+   gebe der Tastatur nur die großen Kerne. Tatsächlich las sie die Kerne eines Threads, den ggml schon auf
+   den Pool festgelegt hatte; behoben in KI-Plugin 1.2.5, siehe Spracheingabe 29.11.) Dazu passt: Mehr Threads als schnelle Kerne bremsen (4 Threads gut
    doppelt so schnell wie 8), weil bei jedem Token alle auf den langsamsten warten
 2. **Messen statt zählen.** Handgestoppte Zeiten lagen bis zu einem Drittel daneben. Erst die eingebaute
    Leistungsanzeige (Tokens, Sekunden, Lesezeit, Gesamtzeit) machte Vergleiche belastbar und deckte zwei
@@ -150,8 +151,9 @@ Funde mit der Leistungsanzeige:
    Gegenüber 1.2.0 (8,7 Tokens/s, 3,3 s Lesen, 19,4 s) fast doppelt so schnell, und schneller als PocketPal
    (11,9 Tokens/s) und Offline LLM (rund 10). Zuerst vermutet: Android setzte die Threads auf langsame Kerne
 7. **Plugin 1.2.2 mit Flash Attention „Auto“ (28.11.):** Modell geladen in 1,0 s, 139 Tokens in 9,4 s
-   (14,8 Tokens/s), Text gelesen in 2,1 s, gesamt 12,6 s. Die Kernanzeige: „Kerne 7,4,5,6 von 4,5,6,7“ –
-   die Tastatur darf ohnehin nur die 4 großen Kerne nutzen. Die Verdopplung kam also nicht von der Kernwahl,
+   (14,8 Tokens/s), Text gelesen in 2,1 s, gesamt 12,6 s. Die Kernanzeige: „Kerne 7,4,5,6 von 4,5,6,7“ (damals
+   als „nur die großen Kerne erlaubt“ gedeutet; später als Anzeigefehler erkannt, siehe 29.11.). Die
+   Verdopplung kam nicht von der Kernwahl,
    sondern vom eigenen, dauerhaften Thread-Pool: Ohne ihn erzeugt llama.cpp (ggml) für jede Rechnung einen
    Wegwerf-Pool, also neue Threads für jedes Token. Flash Attention brachte nichts (eher langsamer) und
    bleibt aus
