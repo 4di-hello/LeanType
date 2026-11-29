@@ -242,6 +242,11 @@ Umbau 1.0.5-plus / 1.0.6-plus:
   direkt wiederholte Wortfolgen; seit 1.0.8-plus reichen dieselben 5 Wörter irgendwo im Text für einen zweiten
   Durchlauf mit vollem Fenster. Mit dem echten Fehltext geprüft: erkannt; der saubere Text: nicht erkannt.
   FUTO-ACFT-Modelle sind für kurze Fenster trainiert und hatten das nie.
+- Ausreißer 29.11. (1.0.10-plus): 6 Threads brauchten 19–45 s, 4 Threads 0,7 s. Ursache: ggml legt den Thread,
+  der einen Thread-Pool anlegt, auf dessen Kerne fest. Die schnellen Kerne für den nächsten Pool wurden von
+  genau diesem Thread gelesen: nach einem Pool für 4 Threads bekam der für 6 nur noch die 4 Kerne, 6 Threads
+  teilten sich 4 Kerne. Fix in 1.0.11-plus (Sprache) und 1.2.5 (KI): die Kerne des Prozesses lesen. Dieselbe
+  Ursache steckte hinter der Anzeige „Kerne … von 4,5,6,7“ im KI-Plugin; Android gab nicht weniger Kerne frei.
 
 ## Spracheingabe (bisher)
 
