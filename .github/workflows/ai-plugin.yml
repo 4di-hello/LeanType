@@ -5,13 +5,17 @@ name: Offline AI plugin for LeanType+
 # Push a branch plugin-build/<branch of the plugin repo>, e.g. plugin-build/main.
 # The APK is published in the pre-release "ai-plugin" (never the latest release):
 # https://github.com/4di-hello/LeanType/releases/download/ai-plugin/LeanTypePlus-AI-Plugin.apk
+#
+# Two jobs: "build" runs the plugin's code (Gradle, CMake, downloads of its dependencies) with read-only
+# rights and no secret; "publish" only signs, checks and publishes the APK and never runs that code, so
+# a compromised dependency can't reach the signing key or write access.
 
 on:
   push:
     branches: ['plugin-build/**']
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: ai-plugin
@@ -20,6 +24,11 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      ref: ${{ steps.ref.outputs.ref }}
+      commit: ${{ steps.commit.outputs.commit }}
     steps:
       - name: Plugin branch
         id: ref
@@ -30,6 +39,12 @@ jobs:
           repository: 4di-hello/leantype-offline-ai-plugin
           ref: ${{ steps.ref.outputs.ref }}
           submodules: recursive
+          # no token in .git/config for the build
+          persist-credentials: false
+
+      - name: Commit
+        id: commit
+        run: echo "commit=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Set up JDK
         uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
@@ -48,6 +63,26 @@ jobs:
           # only for phones: llama.cpp takes long to build
           ./gradlew :app:assembleRelease -Pplugin.abis=arm64-v8a
           ls -l app/build/outputs/apk/release/
+          mkdir -p "$RUNNER_TEMP/out"
+          cp app/build/outputs/apk/release/ai_plugin-arm64-v8a.apk "$RUNNER_TEMP/out/built.apk"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unsigned
+          path: ${{ runner.temp }}/out
+          retention-days: 1
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      # nothing of the plugin is run here: only the built APK is signed, checked and published
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: unsigned
+          path: ${{ runner.temp }}/out
 
       - name: Sign with the key of LeanType+ (secret DEBUG_KEYSTORE_B64)
         env:
@@ -59,8 +94,6 @@ jobs:
           want=$(keytool -list -v -keystore "$ks" -storepass android | grep -m1 "SHA256:" | awk '{print $2}' | tr -d ':' | tr 'A-F' 'a-f')
           tools="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
           out="$RUNNER_TEMP/out"
-          mkdir -p "$out"
-          cp app/build/outputs/apk/release/ai_plugin-arm64-v8a.apk "$out/built.apk"
           # remove the signature of the build (debug key), then align native libraries to 16 KB pages
           zip -q -d "$out/built.apk" 'META-INF/*.SF' 'META-INF/*.RSA' 'META-INF/*.EC' 'META-INF/*.DSA' 'META-INF/MANIFEST.MF' || true
           "$tools/zipalign" -f -P 16 4 "$out/built.apk" "$out/aligned.apk"
@@ -76,11 +109,11 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
-          PLUGIN_REF: ${{ steps.ref.outputs.ref }}
+          PLUGIN_REF: ${{ needs.build.outputs.ref }}
+          PLUGIN_COMMIT: ${{ needs.build.outputs.commit }}
         run: |
           apk="$RUNNER_TEMP/out/LeanTypePlus-AI-Plugin.apk"
-          commit=$(git rev-parse --short HEAD)
-          notes="Offline AI plugin for LeanType+, built from 4di-hello/leantype-offline-ai-plugin $PLUGIN_REF @ $commit on $(date -u +%Y-%m-%d\ %H:%M) UTC. Signed with the key of LeanType+, only LeanType+ loads it."
+          notes="Offline AI plugin for LeanType+, built from 4di-hello/leantype-offline-ai-plugin $PLUGIN_REF @ $PLUGIN_COMMIT on $(date -u +%Y-%m-%d\ %H:%M) UTC. Signed with the key of LeanType+, only LeanType+ loads it."
           if gh release view ai-plugin >/dev/null 2>&1; then
             gh release upload ai-plugin "$apk" --clobber
             gh release edit ai-plugin --notes "$notes" --prerelease --latest=false
