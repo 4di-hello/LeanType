@@ -208,7 +208,7 @@ Funde mit der Leistungsanzeige:
 Umbau 1.0.5-plus / 1.0.6-plus:
 - Rechenfenster passend zur Aufnahme (`audio_ctx`): Whisper rechnete immer 30 s Audio, auch für 3 s Sprache
 - dauerhafter Thread-Pool auf den schnellsten Kernen (Patch für whisper.cpp, wie im KI-Plugin)
-- whisper.cpp 1.7.4 → 1.9.6
+- whisper.cpp 1.9.2 → 1.9.6 (bringt auch den Fix für CVE-2026-110810)
 - kein erkannter Text und kein Prompt mehr im Log
 - 1.0.6: Wiederholt sich der Text, wird einmal mit vollem Fenster nachgerechnet
 
@@ -271,7 +271,7 @@ Schon erledigt (Tastaturseite, LeanType+):
 - An LeanType übernommen: PR #797 (Spracheingabe)
 
 Stand des Sprach-Plugins (LeanBitLab/LeanType-Voice-Plugin), noch unverändert:
-- whisper.cpp 1.7.4, eigene App
+- whisper.cpp 1.9.2, eigene App
 - Rechnet immer mit dem vollen 30-Sekunden-Fenster, auch bei 3 Sekunden Sprache
 - 4 Threads
 - Schreibt den erkannten Text ins Systemprotokoll (Datenschutz)
