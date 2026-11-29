@@ -161,6 +161,8 @@ Funde mit der Leistungsanzeige:
    Chat-Format nur dessen Stoppwörter, Leistungszahlen direkt vom Plugin (`lastStats()`) statt aus dem
    Systemprotokoll
 10. **Eingereicht (28.11.):** Plugin als LeanBitLab/LeanType-Offline-AI-Plugin#3, Tastatur als LeanBitLab/LeanType#994
+11. **Spracheingabe eingereicht (29.11.):** Plugin als LeanBitLab/LeanType-Voice-Plugin#6, Tastatur als LeanBitLab/LeanType#1002;
+    #3 um den Kerne-Fix ergänzt
 8. Panne am Rand: Die Kern-Anzeige fehlte in der Version von 10:34, weil ein Update auf einem veralteten Stand
    von `daily` gebaut wurde (vorher nicht abgerufen). Lehre: vor jedem Branch `git fetch`
 
