@@ -236,6 +236,12 @@ Umbau 1.0.5-plus / 1.0.6-plus:
   schnellen Kernen sind hier am schnellsten. Früher (neue Threads für jeden Schritt) war 8 schneller als 6.
   Die Erkennungsfehler („Weise“, „Wareste“, „verspät umhat“) hängen nicht an den Threads, sondern am
   jeweiligen Sprechen und an der Schwäche des Small-Modells.
+- Standardmodell Small (Multilingual, q5_1) mit 4 Threads (29.11.): kurzer Satz **2,0 s** (Original-Plugin 7,7 s),
+  langer Text **5,1–5,6 s** (8,9 s). Einmal schrieb Small mit dem kürzeren Rechenfenster aber den Anfang doppelt,
+  mit kleinen Abweichungen („Bruder“/„Bode“), obwohl nur einmal gesprochen. Der Wiederholungsschutz suchte nur
+  direkt wiederholte Wortfolgen; seit 1.0.8-plus reichen dieselben 5 Wörter irgendwo im Text für einen zweiten
+  Durchlauf mit vollem Fenster. Mit dem echten Fehltext geprüft: erkannt; der saubere Text: nicht erkannt.
+  FUTO-ACFT-Modelle sind für kurze Fenster trainiert und hatten das nie.
 
 ## Spracheingabe (bisher)
 
