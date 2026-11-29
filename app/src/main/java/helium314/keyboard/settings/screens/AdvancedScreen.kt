@@ -1038,6 +1038,14 @@ private fun createAdvancedSettings(context: Context) = listOfNotNull(
                 onClick = { modelLauncher.launch(arrayOf("application/octet-stream", "*/*")) }
             )
 
+            // what worked best in our tests; the direct file link, a "blob" page saved as model doesn't load
+            val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+            Preference(
+                name = stringResource(R.string.offline_recommended_model_title),
+                description = stringResource(R.string.offline_recommended_model_summary),
+                onClick = { uriHandler.openUri("https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf/resolve/main/gemma-4-E2B_q4_0-it.gguf") }
+            )
+
             if (modelPath != null) {
                 Preference(
                     name = "Remove Model",
