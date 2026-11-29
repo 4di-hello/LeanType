@@ -247,6 +247,8 @@ Umbau 1.0.5-plus / 1.0.6-plus:
   genau diesem Thread gelesen: nach einem Pool für 4 Threads bekam der für 6 nur noch die 4 Kerne, 6 Threads
   teilten sich 4 Kerne. Fix in 1.0.11-plus (Sprache) und 1.2.5 (KI): die Kerne des Prozesses lesen. Dieselbe
   Ursache steckte hinter der Anzeige „Kerne … von 4,5,6,7“ im KI-Plugin; Android gab nicht weniger Kerne frei.
+  Gegenprobe mit 1.0.11-plus, aufsteigend 4 → 6 → 8 Threads: Erkennung 2,6 s (erstes Diktat nach der Installation,
+  mit Laden des Modells), 1,2 s, 1,3 s.
 
 ## Spracheingabe (bisher)
 
