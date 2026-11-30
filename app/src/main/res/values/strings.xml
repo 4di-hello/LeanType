@@ -2732,4 +2732,6 @@ New dictionary:
     <string name="auto_backup_error">Last backup failed: %s</string>
     <string name="auto_backup_last">Last backup: %s</string>
     <string name="auto_backup_explanation">Backs up settings, layouts, dictionaries, learned words and the typing profile, with a password also the clipboard history. Downloaded models and plugins are not included. Remember the password: without it, backups can\'t be restored.</string>
+    <string name="plugin_not_loaded">Plugin not loaded: %s</string>
+    <string name="plugin_not_used">Plugin not used: %s</string>
 </resources>
