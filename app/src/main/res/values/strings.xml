@@ -2508,7 +2508,9 @@ New dictionary:
     <string name="voice_model_import_failed_format">Model import failed: %s</string>
     <string name="voice_model_multilingual">Multilingual</string>
     <string name="voice_futo_models_title">FUTO Voice Models (ACFT)</string>
-    <string name="voice_futo_models_recommended">Recommended: fastest and most accurate in our tests (German, one phone), e.g. Multilingual-244: text 1.5 s after the last word</string>
+    <string name="voice_futo_models_recommended">Recommended: fastest in our tests (German, one phone), e.g. Multilingual-244: text 1.5 s after the last word</string>
+    <string name="voice_turbo_german_title">Whisper Turbo German</string>
+    <string name="voice_turbo_german_recommended">Most accurate for German in our tests (q8_0, 874 MB), about 1.5 times slower than Multilingual-244. Download, then import it as your own model</string>
     <string name="button_browse">Browse</string>
 
     <!-- GIF Plugin & Picker -->

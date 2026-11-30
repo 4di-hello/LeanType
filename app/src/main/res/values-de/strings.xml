@@ -1816,7 +1816,9 @@ Ermöglicht lokale GGUF / llama.cpp-Inferenz für Korrekturlesen und Umschreiben
     <string name="text_expander_prefix_autocomplete_summary">Schlagen Sie Teilübereinstimmungen für Text- und Bildverknüpfungen ohne Präfix vor, nachdem Sie mehr als zwei Zeichen eingegeben haben (Verknüpfungen mit Präfix werden auch automatisch vervollständigt).</string>
     <string name="unfolded_side_padding_scale">Aufgeklappte Seitenpolsterung</string>
     <string name="voice_futo_models_title">FUTO-Sprachmodelle (ACFT)</string>
-    <string name="voice_futo_models_recommended">Empfohlen: in unseren Tests am schnellsten und genauesten (Deutsch, ein Handy), z. B. Multilingual-244: Text 1,5 s nach dem letzten Wort</string>
+    <string name="voice_futo_models_recommended">Empfohlen: in unseren Tests am schnellsten (Deutsch, ein Handy), z. B. Multilingual-244: Text 1,5 s nach dem letzten Wort</string>
+    <string name="voice_turbo_german_title">Whisper Turbo Deutsch</string>
+    <string name="voice_turbo_german_recommended">Für Deutsch am genauesten in unseren Tests (q8_0, 874 MB), etwa 1,5-mal langsamer als Multilingual-244. Herunterladen, dann als eigenes Modell importieren</string>
     <string name="button_browse">Durchsuchen</string>
     <string name="voice_show_stats_title">Leistungsanzeige</string>
     <string name="voice_show_stats_summary">Nach jedem Diktat: Aufnahmezeit, Warten auf Stille nach dem letzten Wort, Erkennungszeit</string>
