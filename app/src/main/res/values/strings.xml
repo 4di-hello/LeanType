@@ -2510,7 +2510,7 @@ New dictionary:
     <string name="voice_futo_models_title">FUTO Voice Models (ACFT)</string>
     <string name="voice_futo_models_recommended">Recommended: fastest in our tests (German, one phone), e.g. Multilingual-244: text 1.5 s after the last word</string>
     <string name="voice_turbo_german_title">Whisper Turbo German</string>
-    <string name="voice_turbo_german_recommended">Most accurate for German in our tests: primeline's whisper-large-v3-turbo-german, about 1.5 times slower than Multilingual-244. Only as q8_0, which uses the fast ARM kernels; q5_0 is more than twice as slow. Import it as your own model</string>
+    <string name="voice_turbo_german_recommended">Most accurate for German in our tests: whisper-large-v3-turbo-german by primeline, about 1.5 times slower than Multilingual-244. Only as q8_0, which uses the fast ARM kernels; q5_0 is more than twice as slow. Import it as your own model</string>
     <string name="button_browse">Browse</string>
 
     <!-- GIF Plugin & Picker -->
