@@ -1577,6 +1577,14 @@ Ermöglicht lokale GGUF / llama.cpp-Inferenz für Korrekturlesen und Umschreiben
     <string name="voice_keep_loaded_never">Entladen Sie sich sofort nach der Sitzung</string>
     <string name="voice_ai_provider_model_title">KI-Anbieter und Sprachmodell</string>
     <string name="voice_whisper_import_dispatched">Whisper-Modellimport versandt</string>
+    <string name="voice_model_importing">Modell wird importiert …</string>
+    <string name="voice_model_import_ready">Modell bereit: %s</string>
+    <string name="voice_model_import_failed_reason">Import fehlgeschlagen: %s. Das bisherige Modell bleibt.</string>
+    <string name="voice_model_import_reason_not_whisper">keine Whisper-Modelldatei</string>
+    <string name="voice_model_import_reason_load">das Modell ließ sich nicht laden</string>
+    <string name="voice_model_import_reason_copy">Kopieren der Datei fehlgeschlagen</string>
+    <string name="voice_model_import_plugin_stopped">Das Sprach-Plugin wurde beim Import beendet (Absturz oder zu wenig Speicher)</string>
+    <string name="voice_model_import_timeout">Der Import dauert sehr lange. Den Modellstatus später noch einmal prüfen</string>
     <string name="voice_model_import_failed_format">Modellimport fehlgeschlagen:%s</string>
     <string name="voice_model_multilingual">Mehrsprachig</string>
     <string name="app_quirks_hide_suggestion_strip">Vorschlagsleiste ausblenden</string>
