@@ -67,6 +67,7 @@ Nur in diesem Fork. Ideen und offene Punkte, grob nach Priorität.
 - Idee: Vorschläge für das erste Wort eines Satzes aus Deutsch+ (braucht Satzanfangs-Einträge im Wörterbuch; bisher lernt das nur der persönliche Verlauf)
 
 ## Updates (seit 27.10.)
+- 30.11.: Auf LeanType 4.4.0-beta1 aktualisiert (Sicherung durch den Workflow). Konflikte von Hand: `LatinIME.kt` (LeanTypes neues `dismissPhysicalKeyChoices()` beim Schließen der Tastatur neben unserem Abbruch der KI-Anfrage) und deutsche Texte (beide Seiten). LeanType hat den Import `rotate` in `SearchScreen.kt` entfernt, unsere aufklappbaren Bereiche brauchen ihn: wieder eingefügt. Das automatische Update wäre an `LatinIME.kt` gescheitert
 - Automatisch (montags): Workflow setzt `daily` auf LeanType neu auf, testet, baut und schiebt erst dann
 - Mit Konflikten: von Hand lösen, auf `update/<name>` pushen. Der Workflow baut und testet dort, nur wenn alles grün ist, ersetzt er `daily` und veröffentlicht. Sicherung des alten Stands vorher als `backup/…`
 - 27.10.: Auf LeanType 4.3.0-beta1 aktualisiert (Sicherung `backup/daily-2026-10-27b`)
