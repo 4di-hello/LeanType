@@ -148,42 +148,23 @@ fun VoiceModelDownloadDialog(
                     }
                 }
 
-                // the most accurate model for German in our tests, slower than the FUTO models
-                Row(
+                // the most accurate model for German in our tests, slower than the FUTO models; only a hint:
+                // there is no public q8_0 file to link to
+                Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 6.dp, horizontal = 4.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                        .padding(vertical = 6.dp, horizontal = 4.dp)
                 ) {
-                    Column(
-                        modifier = Modifier
-                            .weight(1f)
-                            .padding(end = 8.dp)
-                    ) {
-                        Text(
-                            text = stringResource(R.string.voice_turbo_german_title),
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.Medium
-                        )
-                        Text(
-                            text = stringResource(R.string.voice_turbo_german_recommended),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                    }
-
-                    OutlinedButton(
-                        onClick = {
-                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(TURBO_GERMAN_URL)).apply {
-                                flags = Intent.FLAG_ACTIVITY_NEW_TASK
-                            }
-                            context.startActivity(intent)
-                        },
-                        modifier = Modifier.height(36.dp)
-                    ) {
-                        Text(stringResource(R.string.button_browse))
-                    }
+                    Text(
+                        text = stringResource(R.string.voice_turbo_german_title),
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.Medium
+                    )
+                    Text(
+                        text = stringResource(R.string.voice_turbo_german_recommended),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.primary
+                    )
                 }
 
                 HorizontalDivider(
@@ -341,7 +322,3 @@ private fun ModelDownloadRow(
         }
     }
 }
-
-/** Whisper Turbo fine-tuned for German (primeline, Apache-2.0) as q8_0, built in the voice plugin fork */
-private const val TURBO_GERMAN_URL =
-    "https://github.com/4di-hello/LeanType-Voice-Plugin/releases/download/turbo-german-models/ggml-turbo-german-q8_0.bin"
